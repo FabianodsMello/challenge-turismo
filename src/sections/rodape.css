@@ -1,0 +1,142 @@
+/* 7 · rodapé: a parede da cabine continua. A marca e as colunas ficam no céu da gravura, logo acima das montanhas;
+   o avião voa no canto vazio, ao lado das colunas, e a página termina na paisagem. */
+.rodape {
+  position: relative;
+  z-index: 2;
+  background: var(--parede);
+  padding: clamp(64px, 10vh, 112px) var(--gutter) 0;
+  overflow: visible;
+  /* altura da gravura na tela (largura inteira, 2172 × 505; as proporções saem do fonte/scripts/camadas.py) e quanto o céu dela sobe por trás das colunas */
+  --grav-h: calc(100vw * 0.2325);
+  --grav-sobe: calc(var(--grav-h) * 0.17);
+}
+/* a parede da cabine (iluminada à noite) desce até a cor do rodapé, sem emenda */
+.rodape::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -96px;
+  height: 96px;
+  background: linear-gradient(to bottom, rgba(17, 26, 56, 0), var(--parede));
+  pointer-events: none;
+}
+.rodape__topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+.rodape__marca { display: block; border-radius: 12px; }
+.rodape__marca img { width: clamp(260px, 34vw, 560px); height: auto; }
+
+/* realização, apoio e execução: os logos em placas claras (são coloridos sobre branco) */
+.rodape__parceiros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 18px);
+  margin-top: clamp(36px, 6vh, 64px);
+}
+.parceiro {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  padding: 16px 20px 20px;
+  border-radius: 20px;
+  background: var(--papel);
+  color: var(--tinta-2);
+}
+.parceiro span {
+  font-size: var(--t-rotulo);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.parceiro img { justify-self: center; align-self: center; max-height: 64px; width: auto; max-width: 100%; object-fit: contain; }
+.rodape__frase {
+  font-family: var(--f-titulo);
+  font-weight: 400;
+  font-size: clamp(18px, 1.7vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--claro-2);
+  padding-bottom: 0.4em;
+}
+
+/* colunas à esquerda; à direita, o avião e a linha legal */
+.rodape__meio {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 980px) minmax(0, 1fr);
+  gap: 32px;
+  margin-top: clamp(36px, 6vh, 64px);
+}
+.rodape__colunas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.rodape__rot {
+  font-size: var(--t-rotulo);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--claro-2);
+  margin-bottom: 14px;
+}
+.rodape__colunas li { margin: 6px 0; font-size: 16px; font-weight: 560; }
+.rodape__colunas span { color: var(--claro-2); }
+
+.rodape__lado {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  min-width: 0;
+}
+/* o avião e o rastro, na escala da gravura (era dela): voa da coluna de contato para a direita */
+.rodape__aviao {
+  width: calc(100vw * 0.181);
+  max-width: 100%;
+  height: auto;
+  margin-top: 4px;
+  pointer-events: none;
+  will-change: transform;
+}
+.rodape__legal {
+  font-size: 12.5px;
+  line-height: 1.6;
+  font-weight: 550;
+  text-align: right;
+  color: rgba(244, 245, 251, 0.48);
+  /* alinha com a última linha das colunas */
+  padding-bottom: 6px;
+}
+
+/* a gravura sobe por trás do pé das colunas: as montanhas encostam no texto */
+.rodape__gravura {
+  position: relative;
+  overflow: clip;
+  margin: calc(-1 * var(--grav-sobe)) calc(-1 * var(--gutter)) 0;
+  pointer-events: none;
+}
+.rodape__gravura img { display: block; width: 100%; height: auto; will-change: transform; }
+
+@media (max-width: 760px) {
+  .rodape {
+    padding-top: 64px;
+    /* a gravura no celular tem 180% da largura: altura e subida na mesma proporção */
+    --grav-h: calc(100vw * 1.8 * 0.2325);
+    --grav-sobe: calc(var(--grav-h) * 0.1);
+  }
+  .rodape__frase { padding-bottom: 0; }
+  .rodape__parceiros { grid-template-columns: 1fr 1fr; margin-top: 32px; }
+  .parceiro { padding: 12px 14px 16px; }
+  .parceiro img { max-height: 46px; }
+  .rodape__marca img { width: min(300px, 78vw); }
+  .rodape__topo { gap: 18px; }
+  .rodape__meio { grid-template-columns: 1fr; gap: 26px; margin-top: 40px; }
+  .rodape__colunas { grid-template-columns: 1fr 1fr; gap: 26px 20px; }
+  .rodape__colunas > div:last-child { grid-column: 1 / -1; }
+  .rodape__lado { align-items: stretch; gap: 22px; }
+  .rodape__aviao { width: 62%; align-self: flex-end; margin: 0; }
+  .rodape__legal { text-align: left; font-size: 11.5px; padding-bottom: 0; }
+  .rodape__gravura img { width: 180%; max-width: none; margin-left: -40%; }
+}

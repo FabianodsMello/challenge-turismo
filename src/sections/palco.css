@@ -1,0 +1,56 @@
+/* o palco: preso durante o filme inteiro; o canvas 3D atrás e uma camada de texto por cena */
+.palco {
+  position: relative;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--parede);
+  z-index: 1;
+}
+
+.palco__gl,
+.palco__rotas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.palco__gl { z-index: 1; }
+.palco__rotas { z-index: 2; pointer-events: none; }
+
+/* a palavra "Mundo" fica atrás do globo: embaixo do canvas, que é transparente nessa cena */
+.palco__palavra {
+  display: none; /* o globo de perto cobre a tela: a palavra atrás dele não aparece */
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  justify-items: center;
+  align-items: start;
+  padding-top: calc(var(--nav-h) + 1vh);
+  pointer-events: none;
+  visibility: hidden;
+}
+.palco__palavra span {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 27vw;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  color: #1b2650;
+  white-space: nowrap;
+}
+
+.cena {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  visibility: hidden;
+  pointer-events: none;
+}
+.cena.is-on { visibility: visible; }
+.cena.is-on a, .cena.is-on button, .cena.is-on input, .cena.is-on select, .cena.is-on label, .cena.is-on [role='button'] { pointer-events: auto; }
+
+@media (max-width: 760px) {
+  .palco__palavra { padding-top: calc(var(--nav-h) + 4vh); }
+  .palco__palavra span { font-size: 31vw; }
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+
+# configurações locais
+.claude/
+
+# pacote original da demo (licença: não publicar o prompt nem o material do pacote)
+alisio.zip
+arquivos/
+PROMPT.md
+COMECE-AQUI.md
+CLAUDE.md
+AGENTS.md
+fonte/

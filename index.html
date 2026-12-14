@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR" class="carregando inicio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Challenge Turismo Open Lab Floripa · Inscrições abertas</title>
+  <meta name="description" content="Universitários criando soluções para desafios reais do turismo de Florianópolis, com metodologia, mentoria e palco. Inscrições até 22/02/2027. Imersão de 02 a 04/04/2027 no IFSC Continente.">
+  <meta name="theme-color" content="#111a38">
+  <meta property="og:title" content="Challenge Turismo Open Lab Floripa">
+  <meta property="og:description" content="Desafios reais do turismo de Florianópolis. Equipes de cinco universitários, cinco lives, três dias de imersão e R$ 10 mil em prêmios.">
+  <meta property="og:image" content="/img/logo.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    html, body { background: #111a38; margin: 0 }
+    html.carregando { overflow: hidden }
+    html.inicio .nav, .palco__gl { opacity: 0 }
+    html:not(.estilo) body { visibility: hidden }
+    html:not(.estilo) * { transition: none !important }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-aviao" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 3.1a1.5 1.5 0 0 0-1.6-.3L3.3 9.6a.9.9 0 0 0 .1 1.7l6.3 1.9 1.9 6.3a.9.9 0 0 0 1.7.1l6.8-16.5c.2-.4.1-.8-.1-1.1-.2-.3 0 0 0 0ZM10.6 12.2 6.4 11l11-4.5-6.8 5.7Zm1.2 5.4-1.3-4.2 5.7-6.8-4.4 11Z"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <a class="nav__marca" href="#" data-ir="abertura" aria-label="Challenge Turismo Open Lab Floripa, voltar ao início">
+      <img src="/img/logo-claro.png" alt="" width="1080" height="379">
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a class="picote" href="#como-funciona" data-ir="destinos">Como funciona</a>
+      <a class="picote" href="#trajetoria" data-ir="mundo">Trajetória</a>
+      <a class="picote" href="#agenda" data-ir="cartao">Agenda</a>
+      <a class="picote" href="#inscricao" data-ir="fecho">Inscrição</a>
+    </nav>
+    <div class="nav__contato">
+      <span>Inscrições até 22/02/2027</span>
+      <a class="picote" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener">Inscreva-se</a>
+    </div>
+    <a class="nav__aviao btn-aviao" href="#inscricao" data-ir="fecho" aria-label="Ir para a inscrição">
+      <svg aria-hidden="true"><use href="#i-aviao"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <div class="palco">
+      <div class="palco__palavra" aria-hidden="true"><span>Challenge</span></div>
+      <canvas class="palco__gl" aria-hidden="true"></canvas>
+      <canvas class="palco__rotas" aria-hidden="true"></canvas>
+
+      <!-- 1 · Abertura -->
+      <section class="cena abertura" aria-label="Abertura">
+        <div class="abertura__topo">
+          <h1 class="titulo abertura__titulo" data-linhas>Challenge Turismo</h1>
+          <p class="abertura__sub" data-linhas>Open Lab Floripa</p>
+          <ul class="abertura__selos" aria-label="Realização: Prefeitura de Florianópolis e SEBRAE. Apoio: IFSC. Execução: TXM Methods.">
+            <li><img src="/img/selo-prefeitura.png" alt="" width="462" height="120"></li>
+            <li><img src="/img/selo-sebrae.png" alt="" width="222" height="120"></li>
+            <li><img src="/img/selo-ifsc.png" alt="" width="346" height="84"></li>
+            <li><img src="/img/selo-txm.png" alt="" width="249" height="120"></li>
+          </ul>
+        </div>
+        <div class="abertura__janelas" aria-hidden="true"></div>
+        <div class="abertura__pe">
+          <p class="abertura__esq" data-linhas>Universitários criando soluções<br>para o turismo da cidade.</p>
+          <div class="par-cta abertura__cta">
+            <a class="btn" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener">
+              <span class="btn__txt"><span>Inscreva sua equipe</span><span aria-hidden="true">Inscreva sua equipe</span></span>
+            </a>
+            <a class="btn-aviao" href="#como-funciona" data-ir="destinos" aria-label="Ver como funciona">
+              <svg aria-hidden="true"><use href="#i-aviao"/></svg>
+            </a>
+          </div>
+          <p class="abertura__dir" data-linhas>Imersão de 02 a 04 de abril<br>no IFSC Continente.</p>
+        </div>
+      </section>
+
+      <!-- 2 · Pela janela -->
+      <section class="cena voo" aria-label="Florianópolis">
+        <h2 class="titulo voo__titulo" data-linhas>A cidade é uma ilha.<br>Os desafios são reais.</h2>
+        <p class="voo__texto" data-linhas>A Prefeitura traz as dores do turismo.<br>Universitários criam as soluções.</p>
+      </section>
+
+      <!-- 3 · Como funciona (a jornada em quatro cards) -->
+      <section class="cena destinos" id="como-funciona" aria-label="Como funciona">
+        <article class="card" data-tipo="desafios">
+          <div class="card__foto"><img src="/img/destino-ilhas.webp" alt="Ilha vista de cima, cercada de mar azul"></div>
+          <div class="card__sombra"></div>
+          <div class="card__texto">
+            <h2 class="titulo card__titulo" data-linhas>Desafios</h2>
+            <p class="card__frase" data-linhas>Dores reais do turismo da cidade,<br>trazidas pela Prefeitura.</p>
+          </div>
+          <div class="card__vidro">
+            <p class="card__dias">09/03</p>
+            <p class="card__preco">os desafios são revelados na live</p>
+            <a class="card__ir" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener">Inscrever equipe <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+          </div>
+        </article>
+        <article class="card" data-tipo="preparacao">
+          <div class="card__foto"><img src="/img/card-preparacao.webp" alt="Equipes em workshop do Challenge, com palestrante e slides" loading="lazy"></div>
+          <div class="card__sombra"></div>
+          <div class="card__texto">
+            <h2 class="titulo card__titulo" data-linhas>Preparação</h2>
+            <p class="card__frase" data-linhas>Cinco lives on-line com método,<br>personas, IA e mentores.</p>
+          </div>
+          <div class="card__vidro">
+            <p class="card__dias">5 lives</p>
+            <p class="card__preco">de 02 a 30/03, sempre às 19h</p>
+            <a class="card__ir" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener">Inscrever equipe <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+          </div>
+        </article>
+        <article class="card" data-tipo="imersao">
+          <div class="card__foto"><img src="/img/card-imersao.webp" alt="Mentores e participantes trabalhando juntos numa mesa da imersão" loading="lazy"></div>
+          <div class="card__sombra"></div>
+          <div class="card__texto">
+            <h2 class="titulo card__titulo" data-linhas>Imersão</h2>
+            <p class="card__frase" data-linhas>Três dias no IFSC Continente,<br>com mentoria nas mesas.</p>
+          </div>
+          <div class="card__vidro">
+            <p class="card__dias">3 dias</p>
+            <p class="card__preco">de 02 a 04/04/2027, presencial</p>
+            <a class="card__ir" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener">Inscrever equipe <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+          </div>
+        </article>
+        <article class="card" data-tipo="pitch">
+          <div class="card__foto"><img src="/img/card-pitch.webp" alt="Equipe premiada comemorando com os cheques do Challenge" loading="lazy"></div>
+          <div class="card__sombra"></div>
+          <div class="card__texto">
+            <h2 class="titulo card__titulo" data-linhas>Pitch final</h2>
+            <p class="card__frase" data-linhas>Apresentação para a banca e prêmio<br>para as três melhores soluções.</p>
+          </div>
+          <div class="card__vidro">
+            <p class="card__dias">R$ 10 mil</p>
+            <p class="card__preco">1º R$ 5.000 · 2º R$ 3.000 · 3º R$ 2.000</p>
+            <a class="card__ir" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener">Inscrever equipe <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4 · Trajetória (o globo) -->
+      <section class="cena mundo" id="trajetoria" aria-label="Trajetória do Challenge">
+        <p class="mundo__esq" data-linhas>14 Challenges em cinco estados,<br>de 2023 a 2026.</p>
+        <p class="mundo__dir" data-linhas>895 participantes. Agora,<br>a rota chega a Floripa.</p>
+        <div class="mundo__rotulos">
+          <span class="rotulo rotulo--casa" data-lado="baixo">Florianópolis</span>
+          <span class="rotulo">São Luís · MA</span>
+          <span class="rotulo">Vitória · ES</span>
+          <span class="rotulo">Rio de Janeiro · RJ</span>
+          <span class="rotulo" data-lado="esq">Gramado · RS</span>
+          <span class="rotulo" data-lado="esq">Caçador · SC</span>
+          <span class="rotulo">Itajaí · SC</span>
+          <span class="rotulo" data-lado="cima">Joinville · SC</span>
+        </div>
+        <div class="par-cta mundo__cta">
+          <a class="btn" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener">
+            <span class="btn__txt"><span>Inscreva sua equipe</span><span aria-hidden="true">Inscreva sua equipe</span></span>
+          </a>
+          <a class="btn-aviao" href="#agenda" data-ir="cartao" aria-label="Ver a agenda">
+            <svg aria-hidden="true"><use href="#i-aviao"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5 · Agenda: o cartão de embarque -->
+      <section class="cena cartao" id="agenda" aria-label="Agenda">
+        <div class="bilhete">
+          <div class="bilhete__papel">
+            <canvas class="bilhete__mapa" aria-hidden="true"></canvas>
+            <div class="bilhete__corpo">
+              <div class="bilhete__cab">
+                <span class="bilhete__marca">Challenge</span>
+                <span class="bilhete__tit">Agenda</span>
+                <span class="bilhete__tipo">Cartão de embarque</span>
+              </div>
+              <div class="bilhete__rota">
+                <div><p class="bilhete__rot">De</p><p class="bilhete__lugar">Sua ideia</p></div>
+                <svg class="bilhete__aviao" aria-hidden="true"><use href="#i-aviao"/></svg>
+                <div><p class="bilhete__rot">Para</p><p class="bilhete__lugar">Pitch final</p></div>
+              </div>
+              <ol class="bilhete__campos">
+                <li class="campo">
+                  <p class="bilhete__rot">01 · Inscrições</p>
+                  <p class="campo__valor" data-flap="22/02">22/02</p>
+                  <p class="campo__texto">Abertas desde 01/12/2026. As equipes selecionadas saem em 26/02.</p>
+                </li>
+                <li class="campo">
+                  <p class="bilhete__rot">02 · Lives</p>
+                  <p class="campo__valor" data-flap="02/03">02/03</p>
+                  <p class="campo__texto">Cinco lives on-line às 19h, até 30/03, com a plataforma do Challenge.</p>
+                </li>
+                <li class="campo">
+                  <p class="bilhete__rot">03 · Imersão</p>
+                  <p class="campo__valor" data-flap="02/04">02/04</p>
+                  <p class="campo__texto">Três dias no IFSC Continente, com pitch final no domingo, 04/04.</p>
+                </li>
+              </ol>
+            </div>
+            <div class="bilhete__baixo">
+              <a class="btn" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener">
+                <span class="btn__txt"><span>Inscreva sua equipe</span><span aria-hidden="true">Inscreva sua equipe</span></span>
+              </a>
+              <p class="bilhete__nota">Até 10 equipes selecionadas.</p>
+            </div>
+            <div class="canhoto" role="button" tabindex="0" aria-label="Destacar o canhoto">
+              <span class="canhoto__marca">Open Lab Floripa</span>
+              <dl class="canhoto__dados">
+                <div><dt>Equipe</dt><dd>5 pessoas</dd></div>
+                <div><dt>Portão</dt><dd>IFSC</dd></div>
+                <div><dt>Embarque</dt><dd>02/04/2027</dd></div>
+              </dl>
+              <div class="canhoto__barras" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · Inscrição: a cabine à noite -->
+      <section class="cena fecho" id="inscricao" aria-label="Inscrição">
+        <div class="fecho__topo">
+          <h2 class="titulo fecho__titulo" data-linhas>Monte sua equipe.</h2>
+          <p class="fecho__sub" data-linhas>O próximo desafio do turismo pode ter a sua solução.</p>
+        </div>
+        <div class="form">
+          <div class="form__linha">
+            <div class="form__campo"><span>Equipe</span><strong>5 pessoas</strong></div>
+            <div class="form__campo"><span>Líder</span><strong>IFSC Continente</strong></div>
+            <div class="form__campo"><span>Idade</span><strong>18+ matriculados</strong></div>
+            <div class="form__campo"><span>Vagas</span><strong>Até 10 equipes</strong></div>
+            <a class="btn form__enviar" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener">
+              <span class="btn__txt"><span>Inscreva-se agora</span><span aria-hidden="true">Inscreva-se agora</span></span>
+            </a>
+          </div>
+          <div class="form__baixo">
+            <p class="form__nota">O líder é aluno do IFSC Câmpus Florianópolis-Continente; os outros quatro podem ser de qualquer instituição. Não há inscrição individual. Inscrições até <b>22/02/2027</b>.</p>
+            <a class="form__qr" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener" aria-label="QR code do formulário de inscrição">
+              <img src="/img/qr-inscricao.svg" alt="" width="84" height="84">
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__topo">
+      <a class="rodape__marca" href="#" data-ir="abertura" aria-label="Challenge Turismo Open Lab Floripa, voltar ao início">
+        <img src="/img/logo-claro.png" alt="" width="1080" height="379" loading="lazy">
+      </a>
+      <p class="rodape__frase">Universitários criando soluções<br>para o turismo de Florianópolis.</p>
+    </div>
+    <div class="rodape__parceiros">
+      <div class="parceiro"><span>Realização</span><img src="/img/parceiro-prefeitura.png" alt="Prefeitura de Florianópolis" loading="lazy"></div>
+      <div class="parceiro"><span>Realização</span><img src="/img/parceiro-sebrae.png" alt="SEBRAE" loading="lazy"></div>
+      <div class="parceiro"><span>Apoio</span><img src="/img/parceiro-ifsc.png" alt="IFSC Câmpus Florianópolis-Continente" loading="lazy"></div>
+      <div class="parceiro"><span>Execução</span><img src="/img/parceiro-txm.png" alt="TXM Methods" loading="lazy"></div>
+    </div>
+    <div class="rodape__meio">
+      <div class="rodape__colunas">
+        <div>
+          <p class="rodape__rot">O Challenge</p>
+          <ul>
+            <li><a class="picote" href="#como-funciona" data-ir="destinos" data-card="0">Desafios</a></li>
+            <li><a class="picote" href="#como-funciona" data-ir="destinos" data-card="1">Preparação</a></li>
+            <li><a class="picote" href="#como-funciona" data-ir="destinos" data-card="2">Imersão</a></li>
+            <li><a class="picote" href="#como-funciona" data-ir="destinos" data-card="3">Pitch final</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="rodape__rot">Programa</p>
+          <ul>
+            <li><a class="picote" href="#trajetoria" data-ir="mundo">Trajetória</a></li>
+            <li><a class="picote" href="#agenda" data-ir="cartao">Agenda</a></li>
+            <li><a class="picote" href="#inscricao" data-ir="fecho">Quem participa</a></li>
+            <li><span>Comunicação pelo grupo de WhatsApp</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="rodape__rot">Inscrições</p>
+          <ul>
+            <li><a class="picote" href="https://challenge-turismo.paperform.co/" target="_blank" rel="noopener">Formulário oficial</a></li>
+            <li><span>De 01/12/2026 a 22/02/2027</span></li>
+            <li><span>Imersão de 02 a 04/04/2027</span></li>
+            <li><span>IFSC Câmpus Florianópolis-Continente</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape__lado">
+        <img class="rodape__aviao" src="/img/rodape-aviao.webp" alt="">
+        <p class="rodape__legal">Realização: Secretaria Municipal de Turismo, Desenvolvimento Econômico e Inovação e SEBRAE/SC<br>Apoio: IFSC · Execução: TXM Methods · © 2026 Challenge Turismo Open Lab Floripa</p>
+      </div>
+    </div>
+    <div class="rodape__gravura" aria-hidden="true"><img src="/img/rodape-gravura.webp" alt="" width="2172" height="505"></div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

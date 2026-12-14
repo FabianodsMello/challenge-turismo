@@ -1,0 +1,97 @@
+/* 6 · inscrição: a cabine à noite; o painel de inscrição em vidro fosco sobre a metade de baixo das janelas */
+.fecho { padding: var(--nav-h) var(--gutter) 0; }
+.fecho__topo {
+  display: grid;
+  justify-items: center;
+  gap: clamp(6px, 1vh, 12px);
+  padding-top: clamp(0px, 1.2vh, 14px);
+  text-align: center;
+}
+.fecho__titulo { font-size: var(--t-hero); font-weight: 600; letter-spacing: -0.025em; }
+.fecho__sub { font-size: clamp(16px, 1.45vw, 22px); font-weight: 560; color: var(--claro-2); }
+
+.form {
+  position: absolute;
+  left: var(--form-x, var(--gutter));
+  top: var(--form-y, 55%);
+  width: var(--form-w, calc(100% - 2 * var(--gutter)));
+  padding: clamp(18px, 2vw, 28px);
+  border-radius: 26px;
+  background: rgba(10, 16, 40, 0.46);
+  border: 1px solid rgba(169, 189, 220, 0.2);
+  -webkit-backdrop-filter: blur(26px) saturate(1.3);
+  backdrop-filter: blur(26px) saturate(1.3);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  transition: top var(--t-entra) var(--al-out);
+  display: grid;
+  gap: clamp(14px, 1.8vh, 20px);
+}
+.form__linha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; align-items: stretch; }
+.form__campo {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 245, 251, 0.14);
+  background: rgba(244, 245, 251, 0.06);
+}
+.form__campo span {
+  font-size: var(--t-rotulo);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 245, 251, 0.6);
+}
+/* o ponto turquesa da rota antes de cada requisito */
+.form__campo span::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--mar);
+  vertical-align: 1px;
+}
+.form__campo strong { font-family: var(--f-titulo); font-weight: 600; font-size: clamp(16px, 1.25vw, 20px); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.form__enviar { height: auto; min-height: 58px; align-self: stretch; }
+
+.form__baixo { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.form__nota { font-size: 14.5px; line-height: 1.5; font-weight: 500; color: var(--luar); max-width: 70ch; }
+.form__nota b { color: var(--claro); font-weight: 650; }
+
+/* o QR code do formulário: uma placa clara que acende com a luz da janela */
+.form__qr {
+  flex: 0 0 auto;
+  display: block;
+  padding: 7px;
+  border-radius: 12px;
+  background: var(--papel);
+  transition: box-shadow var(--t-sai) var(--al-in), transform var(--t-sai) var(--al-in);
+}
+.form__qr img { width: 70px; height: 70px; }
+@media (hover: hover) {
+  .form__qr:hover { box-shadow: var(--brilho); transition: box-shadow var(--t-entra) var(--al-out), transform var(--t-entra) var(--al-out); }
+}
+.form__qr:focus-visible { box-shadow: var(--brilho); }
+.form__qr:active { transform: scale(0.94); box-shadow: var(--brilho); transition: transform var(--t-clique) var(--al-out); }
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .form__linha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form__enviar { grid-column: 1 / -1; min-height: 52px; }
+}
+
+@media (max-width: 760px) {
+  .fecho__titulo { font-size: clamp(30px, 9.4vw, 40px); white-space: normal; max-width: 8.5em; line-height: 1.02; }
+  .fecho__sub { font-size: 14.5px; max-width: 30ch; }
+  .form { padding: 14px; gap: 10px; border-radius: 22px; }
+  .form__linha { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .form__campo { padding: 9px 12px; }
+  .form__campo span { font-size: 10px; }
+  .form__campo strong { font-size: 14px; }
+  .form__enviar { grid-column: 1 / -1; min-height: 50px; width: 100%; }
+  .form__nota { font-size: 12.5px; line-height: 1.4; }
+  .form__qr { display: none; }
+}

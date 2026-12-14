@@ -1,0 +1,82 @@
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource-variable/inter/wght.css';
+
+:root {
+  /* cabine */
+  --parede: #111a38;
+  --parede-funda: #0a1028;
+  --moldura: #eef1fb;
+  --persiana: #c9d0ee;
+
+  /* texto */
+  --claro: #f4f5fb;
+  --claro-2: #9daad3;
+  --claro-3: rgba(244, 245, 251, 0.62);
+  --fio: rgba(244, 245, 251, 0.14);
+
+  /* papel do cartão */
+  --papel: #f4f5fb;
+  --papel-2: #e3e7f6;
+  --tinta: #1c2541;
+  --tinta-2: rgba(28, 37, 65, 0.6);
+  --tinta-fio: rgba(28, 37, 65, 0.16);
+
+  /* luz e acento */
+  --luz: #8fe6ee;
+  --mar: #5de0e6;
+  --azul: #3651d4;
+  --violeta: #7a5af0;
+  --lavanda: #9db0ff;
+  --marinho: #1c2541;
+
+  /* noite */
+  --noite: #0b1322;
+  --luar: #a9bddc;
+
+  /* vidro fosco */
+  --vidro: rgba(16, 24, 51, 0.46);
+  --vidro-claro: rgba(244, 245, 251, 0.12);
+  --vidro-borda: rgba(244, 245, 251, 0.14);
+
+  /* tipos */
+  --f-titulo: 'Poppins', system-ui, sans-serif;
+  --f-texto: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  /* escala */
+  --t-hero: clamp(38px, 5.6vw, 92px);
+  --t-titulo: clamp(30px, 3.9vw, 64px);
+  --t-card: clamp(44px, 7vw, 120px);
+  --t-lead: clamp(17px, 1.55vw, 25px);
+  --t-corpo: clamp(15px, 1.05vw, 17px);
+  --t-nav: 15px;
+  --t-rotulo: 11.5px;
+
+  /* grade */
+  --gutter: clamp(16px, 3.2vw, 48px);
+  --nav-h: 88px;
+  --raio-card: clamp(20px, 2.2vw, 32px);
+  --vb: 0px; /* folga da barra do navegador no celular */
+
+  /* curvas (as mesmas do src/motion/ease.js) */
+  --al-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --al-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --al-io: cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+@supports (height: 100svh) {
+  :root { --vb: calc(100lvh - 100svh); }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --nav-h: 68px;
+    --t-hero: clamp(34px, 10.4vw, 46px);
+    --t-titulo: clamp(26px, 8vw, 36px);
+    --t-card: clamp(40px, 13vw, 60px);
+    --t-lead: 17px;
+    --t-corpo: 15px;
+  }
+}

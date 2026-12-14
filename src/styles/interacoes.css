@@ -1,0 +1,147 @@
+/* Interações: a linguagem da Alísio em tudo que é clicável.
+   - persiana: o preenchimento de luz desce do alto e para com um lábio no pé (botões em pílula, chips, botões dos cards);
+   - luz da janela: um brilho quente cresce em volta (botão redondo do avião, marca, rótulos do globo);
+   - picote: o sublinhado dos links é a linha de furinhos do cartão de embarque, desenhada da esquerda para a direita;
+   - as mesmas curvas do site: entra com al-out (~0,6 s), sai com al-in (~0,35 s), clique em 0,18 s.
+   Sem hover (toque), o estado pressionado (:active) faz o papel do hover. Movimento reduzido: troca sem animação
+   (regra global em base.css). Os estados de cada peça ficam no CSS dela; aqui fica o que é comum. */
+
+:root {
+  --t-entra: 0.6s;
+  --t-sai: 0.35s;
+  --t-clique: 0.18s;
+  --luz-clara: #d4f7fa;
+  --luz-forte: #5de0e6;
+  --labio: #2aa6c0;
+  --brilho: 0 0 0 5px rgba(93, 224, 230, 0.16), 0 0 26px 4px rgba(93, 224, 230, 0.42);
+  --anel: 0 0 0 2px var(--parede), 0 0 0 4px var(--mar);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* o que é botão não seleciona texto ao arrastar */
+.btn, .btn-aviao, .card__ir, .rotulo, .canhoto, .form__tipos span, .nav__marca, .rodape__marca { -webkit-user-select: none; user-select: none; }
+
+/* a mão só no que é clicável */
+a[href], button:not(:disabled), select, label:has(> input[type='radio']), [role='button'] { cursor: pointer; }
+button:disabled { cursor: progress; }
+
+/* foco pelo teclado: anel turquesa (o acento do site) com uma folga escura, visível sobre foto e sobre papel */
+:focus-visible { outline: 2px solid var(--mar); outline-offset: 3px; }
+:focus:not(:focus-visible) { outline: none; }
+
+/* ---- botões em pílula (.btn, botão do card): a persiana de luz desce e o texto desce junto ---- */
+.btn::before,
+.card__ir::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, var(--luz-clara) 0%, var(--luz-forte) calc(100% - 2px), var(--labio) calc(100% - 2px));
+  transform: translateY(-101%);
+  transition: transform var(--t-sai) var(--al-in);
+  z-index: -1;
+}
+.btn__txt span { transition: transform var(--t-sai) var(--al-in); }
+.btn { transition: transform var(--t-entra) var(--al-out); }
+
+@media (hover: hover) {
+  .btn:hover::before,
+  .card__ir:hover::before { transform: translateY(0); transition: transform var(--t-entra) var(--al-out); }
+  .btn:hover .btn__txt span { transform: translateY(105%); transition: transform var(--t-entra) var(--al-out); }
+  .btn:hover .btn__txt span + span { transform: translateY(0); }
+}
+.btn:focus-visible::before,
+.card__ir:focus-visible::before { transform: translateY(0); transition: transform var(--t-entra) var(--al-out); }
+.btn:focus-visible .btn__txt span { transform: translateY(105%); transition: transform var(--t-entra) var(--al-out); }
+.btn:focus-visible .btn__txt span + span { transform: translateY(0); }
+
+/* clique e toque: a persiana bate no peitoril e o botão afunda */
+.btn:active,
+.card__ir:active { transform: scale(0.97); transition: transform var(--t-clique) var(--al-out); }
+.btn:active::before,
+.card__ir:active::before { transform: translateY(0); transition: transform var(--t-clique) var(--al-out); }
+.btn:active .btn__txt span { transform: translateY(105%); transition: transform var(--t-clique) var(--al-out); }
+.btn:active .btn__txt span + span { transform: translateY(0); }
+
+/* seta do botão do card: segue viagem (sai pela direita e volta pela esquerda) */
+@media (hover: hover) {
+  .card__ir:hover svg { animation: al-segue var(--t-entra) var(--al-out); }
+}
+.card__ir:focus-visible svg { animation: al-segue var(--t-entra) var(--al-out); }
+@keyframes al-segue {
+  0% { transform: none; opacity: 1; }
+  40% { transform: translateX(14px); opacity: 0; }
+  41% { transform: translateX(-12px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* ---- botão redondo do avião: a luz da janela acende em volta e o avião decola ---- */
+.btn-aviao {
+  transition: transform var(--t-entra) var(--al-out), box-shadow var(--t-sai) var(--al-in), background-color var(--t-sai) var(--al-in);
+}
+@media (hover: hover) {
+  .btn-aviao:hover {
+    background-color: #fff;
+    box-shadow: var(--brilho);
+    transition: transform var(--t-entra) var(--al-out), box-shadow var(--t-entra) var(--al-out), background-color var(--t-entra) var(--al-out);
+  }
+  .btn-aviao:hover svg { animation: al-decola 0.75s var(--al-out); }
+}
+.btn-aviao:focus-visible { background-color: #fff; box-shadow: var(--brilho); }
+.btn-aviao:focus-visible svg { animation: al-decola 0.75s var(--al-out); }
+.btn-aviao:active {
+  transform: scale(0.94);
+  background-color: #fff;
+  box-shadow: var(--brilho);
+  transition: transform var(--t-clique) var(--al-out), box-shadow var(--t-clique) var(--al-out);
+}
+@keyframes al-decola {
+  0% { transform: none; opacity: 1; }
+  42% { transform: translate(15px, -15px); opacity: 0; }
+  43% { transform: translate(-15px, 15px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* ---- links de texto: o picote do cartão se desenha da esquerda e some pela direita ---- */
+.picote { position: relative; }
+.picote::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 3px;
+  background: radial-gradient(circle at 1.5px 1.5px, currentColor 1.05px, transparent 1.5px) 0 0 / 5px 3px repeat-x;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path var(--t-sai) var(--al-in);
+  pointer-events: none;
+}
+/* (sem transição no estado aceso: no WebKit a transição de entrada só começava depois da animação e apagava o picote) */
+@media (hover: hover) {
+  .picote:hover::after { clip-path: inset(0); transition: none; animation: al-picote var(--t-entra) var(--al-out); }
+}
+.picote:focus-visible::after,
+.picote:active::after { clip-path: inset(0); transition: none; animation: al-picote var(--t-entra) var(--al-out); }
+.picote:active { opacity: 0.72; }
+.picote:focus-visible { outline-offset: 9px; border-radius: 6px; }
+@keyframes al-picote {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* ---- a marca (nav e rodapé): acende com a luz da janela ---- */
+.nav__marca img,
+.rodape__marca img { transition: filter var(--t-sai) var(--al-in); }
+@media (hover: hover) {
+  .nav__marca:hover img,
+  .rodape__marca:hover img {
+    filter: brightness(1.12) drop-shadow(0 0 18px rgba(93, 224, 230, 0.55));
+    transition: filter var(--t-entra) var(--al-out);
+  }
+}
+.nav__marca:focus-visible img,
+.rodape__marca:focus-visible img { filter: brightness(1.12) drop-shadow(0 0 18px rgba(93, 224, 230, 0.55)); }
+.nav__marca:focus-visible,
+.rodape__marca:focus-visible { outline-offset: 8px; border-radius: 10px; }
+.nav__marca:active img,
+.rodape__marca:active img { filter: brightness(1.12) drop-shadow(0 0 18px rgba(93, 224, 230, 0.55)); opacity: 0.85; }

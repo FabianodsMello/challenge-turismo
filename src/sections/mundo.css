@@ -1,0 +1,71 @@
+/* 4 · mundo: globo de pontos com a palavra gigante atrás; textos nos cantos de baixo, botão no meio */
+.mundo { padding: 0 var(--gutter) calc(clamp(28px, 4.4vh, 48px) + var(--vb)); }
+.mundo__esq,
+.mundo__dir {
+  position: absolute;
+  bottom: calc(clamp(34px, 6vh, 64px) + var(--vb));
+  font-family: var(--f-titulo);
+  font-weight: 400;
+  font-size: clamp(17px, 1.6vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.mundo__esq { left: var(--gutter); }
+.mundo__dir { right: var(--gutter); text-align: right; }
+.mundo__cta {
+  position: absolute;
+  left: 50%;
+  bottom: calc(clamp(30px, 5.4vh, 58px) + var(--vb));
+  translate: -50% 0;
+}
+
+.mundo__rotulos { position: absolute; inset: 0; pointer-events: none; }
+.rotulo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 12px 7px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--claro);
+  background: rgba(16, 24, 51, 0.55);
+  border: 1px solid rgba(244, 245, 251, 0.16);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.rotulo--casa { background: var(--claro); color: var(--tinta); border-color: transparent; }
+
+/* rótulos dos destinos: clicáveis só quando aparecem; hover/foco acendem o rótulo e a rota dele (rotas.js) */
+button.rotulo {
+  transition: background-color var(--t-sai) var(--al-in), color var(--t-sai) var(--al-in), box-shadow var(--t-sai) var(--al-in), border-color var(--t-sai) var(--al-in);
+}
+.mundo__rotulos button.rotulo:not(.is-vis) { pointer-events: none; } /* invisível não recebe clique */
+@media (hover: hover) {
+  button.rotulo:hover {
+    background: var(--claro);
+    color: var(--tinta);
+    border-color: transparent;
+    box-shadow: 0 0 0 4px rgba(93, 224, 230, 0.18), 0 0 22px rgba(93, 224, 230, 0.45);
+    transition: background-color var(--t-entra) var(--al-out), color var(--t-entra) var(--al-out), box-shadow var(--t-entra) var(--al-out);
+  }
+}
+button.rotulo:focus-visible {
+  background: var(--claro);
+  color: var(--tinta);
+  box-shadow: 0 0 0 4px rgba(93, 224, 230, 0.18), 0 0 22px rgba(93, 224, 230, 0.45);
+}
+button.rotulo:active { --aperto: 0.94; background: var(--claro); color: var(--tinta); }
+
+@media (max-width: 760px) {
+  .mundo__esq, .mundo__dir { font-size: 14px; left: 0; right: 0; text-align: center; }
+  .mundo__esq { bottom: calc(150px + var(--vb)); }
+  .mundo__dir { bottom: calc(102px + var(--vb)); color: var(--claro-2); }
+  .mundo__cta { bottom: calc(30px + var(--vb)); }
+  .rotulo { font-size: 12px; padding: 5px 10px 6px; }
+}

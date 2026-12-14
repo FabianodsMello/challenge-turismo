@@ -1,0 +1,276 @@
+/* 5 · como funciona: o cartão de embarque. O papel é impresso sobre o mapa plano; o canhoto destaca no picote. */
+.cartao {
+  display: grid;
+  place-items: center;
+  padding: calc(var(--nav-h) + 8px) var(--gutter) calc(var(--gutter) + var(--vb));
+}
+
+.bilhete {
+  --canhoto: clamp(250px, 23vw, 320px);
+  --entalhe: 13px;
+  position: relative;
+  width: min(1180px, 100%);
+  color: var(--tinta);
+  will-change: transform;
+}
+
+.bilhete__papel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr var(--canhoto);
+  height: clamp(420px, 56vh, 500px);
+  clip-path: inset(0 0 100% 0);
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.35));
+}
+
+/* o mapa (medida e desenho); a imagem dele vira fundo das duas peças */
+.bilhete__mapa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bilhete__corpo,
+.canhoto {
+  position: relative;
+  background-color: var(--papel);
+  background-image: var(--mapa, none);
+  background-repeat: no-repeat;
+  background-size: var(--mapa-w) var(--mapa-h);
+}
+.bilhete__corpo {
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 2;
+  border-radius: 26px 0 0 26px;
+  background-position: var(--mapa-x) var(--mapa-y);
+  padding: clamp(26px, 2.6vw, 40px) clamp(26px, 3vw, 46px);
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: clamp(14px, 2.2vh, 26px);
+  -webkit-mask:
+    radial-gradient(circle var(--entalhe) at 100% 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--entalhe) at 100% 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--entalhe) at 100% 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--entalhe) at 100% 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) bottom / 100% 51% no-repeat;
+}
+
+.bilhete__cab { display: flex; align-items: baseline; gap: 18px; }
+.bilhete__marca { font-family: var(--f-titulo); font-weight: 600; font-size: 22px; letter-spacing: -0.03em; }
+.bilhete__tit {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--tinta-2);
+}
+.bilhete__tipo, .bilhete__rot, .canhoto dt {
+  font-size: var(--t-rotulo);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+.bilhete__tipo { margin-left: auto; }
+
+.bilhete__rota {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: start;
+  align-items: end;
+  gap: clamp(20px, 2.6vw, 44px);
+  padding-bottom: clamp(14px, 2vh, 22px);
+  border-bottom: 1px solid var(--tinta-fio);
+}
+.bilhete__lugar {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: clamp(24px, 2.5vw, 40px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+.bilhete__aviao { width: 30px; height: 30px; margin-bottom: 6px; color: var(--tinta); }
+
+.bilhete__campos { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 40px); padding: 0; margin: 0; align-content: start; }
+.campo { display: grid; gap: 6px; align-content: start; }
+.campo__valor {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: clamp(34px, 3.6vw, 56px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-height: 1em;
+}
+.flap__c { display: inline-block; text-align: center; overflow: hidden; vertical-align: top; }
+.flap__c.is-gira { color: var(--tinta-2); }
+.campo__texto { font-size: 15px; line-height: 1.45; color: var(--tinta-2); font-weight: 560; max-width: 26ch; }
+/* o texto "vaza" a tinta do mapa em volta dele, como num cartão impresso */
+.bilhete__corpo :is(.campo__texto, .bilhete__rot, .bilhete__lugar, .bilhete__tipo, .campo__valor),
+.canhoto :is(dt, dd) {
+  text-shadow: 0 0 3px var(--papel), 0 0 6px var(--papel), 0 0 10px var(--papel);
+}
+
+/* debaixo do canhoto: o que ele revela ao destacar */
+.bilhete__baixo {
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  color: var(--claro);
+  opacity: 0;
+}
+.bilhete__nota { font-size: 14px; font-weight: 600; color: var(--claro-2); }
+
+.canhoto {
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 3;
+  border-radius: 0 26px 26px 0;
+  background-position: calc(var(--mapa-x) - var(--corpo-w)) var(--mapa-y);
+  padding: clamp(26px, 2.6vw, 40px) clamp(22px, 2.2vw, 34px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 18px;
+  transform-origin: 0 100%;
+  border-left: 2px dashed rgba(28, 37, 65, var(--furo, 0.22)); /* o picote escurece quando a ponta descola */
+  -webkit-mask:
+    radial-gradient(circle var(--entalhe) at 0 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--entalhe) at 0 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--entalhe) at 0 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--entalhe) at 0 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) bottom / 100% 51% no-repeat;
+}
+.canhoto__marca { font-family: var(--f-titulo); font-weight: 600; font-size: 20px; letter-spacing: -0.03em; }
+
+/* o canhoto é um botão até destacar: foco pelo teclado num anel por dentro (a máscara dos entalhes cortaria o de fora) */
+.canhoto:focus-visible { outline: none; }
+.canhoto:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 2px solid var(--mar);
+  border-radius: 18px;
+  pointer-events: none;
+}
+.bilhete.is-rasgado .canhoto { cursor: default; }
+.canhoto__dados { margin: 0; display: grid; gap: 14px; align-content: center; }
+.canhoto__dados div { display: grid; gap: 4px; }
+.canhoto dd { margin: 0; font-family: var(--f-titulo); font-weight: 500; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -0.02em; }
+.canhoto__barras { height: 46px; display: flex; gap: 2px; align-items: stretch; opacity: 0.85; }
+.canhoto__barras i { display: block; background: var(--tinta); }
+
+/* rasgado: as duas bordas ficam picotadas (furinhos de meia-lua somados às máscaras dos entalhes) */
+.bilhete.is-rasgado .canhoto { border-left-color: transparent; }
+.bilhete.is-rasgado .bilhete__corpo {
+  -webkit-mask:
+    radial-gradient(circle 3px at 100% 50%, #0000 2.4px, #000 3px) right top / 100% 8px repeat-y,
+    radial-gradient(circle var(--entalhe) at 100% 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--entalhe) at 100% 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) bottom / 100% 51% no-repeat;
+  -webkit-mask-composite: source-in, source-over;
+  mask:
+    radial-gradient(circle 3px at 100% 50%, #0000 2.4px, #000 3px) right top / 100% 8px repeat-y,
+    radial-gradient(circle var(--entalhe) at 100% 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--entalhe) at 100% 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) bottom / 100% 51% no-repeat;
+  mask-composite: intersect, add;
+}
+.bilhete.is-rasgado .canhoto {
+  -webkit-mask:
+    radial-gradient(circle 3px at 0 50%, #0000 2.4px, #000 3px) left top / 100% 8px repeat-y,
+    radial-gradient(circle var(--entalhe) at 0 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--entalhe) at 0 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) bottom / 100% 51% no-repeat;
+  -webkit-mask-composite: source-in, source-over;
+  mask:
+    radial-gradient(circle 3px at 0 50%, #0000 2.4px, #000 3px) left top / 100% 8px repeat-y,
+    radial-gradient(circle var(--entalhe) at 0 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--entalhe) at 0 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) bottom / 100% 51% no-repeat;
+  mask-composite: intersect, add;
+}
+
+@media (max-width: 760px) {
+  .cartao { padding-top: calc(var(--nav-h) + 4px); }
+  .bilhete { --canhoto: 168px; width: min(360px, 100%); }
+  .bilhete__papel { grid-template-columns: 1fr; grid-template-rows: 1fr var(--canhoto); height: min(640px, calc(100svh - var(--nav-h) - 36px)); }
+  .bilhete__mapa { inset: 0 0 auto 0; height: 136px; }
+  .bilhete__corpo {
+    border-radius: 22px 22px 0 0;
+    padding: 22px 22px 18px;
+    gap: 14px;
+    grid-template-rows: auto auto 1fr;
+    -webkit-mask:
+      radial-gradient(circle var(--entalhe) at 0 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--entalhe) at 100% 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--entalhe) at 0 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--entalhe) at 100% 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) right / 51% 100% no-repeat;
+  }
+  .bilhete__cab { flex-wrap: wrap; gap: 4px 12px; }
+  .bilhete__tit { font-size: 17px; }
+  .bilhete__tipo { margin-left: 0; width: 100%; }
+  .bilhete__rota { grid-template-columns: 1fr auto 1fr; gap: 10px; margin-top: 86px; }
+  .bilhete__lugar { font-size: 19px; white-space: normal; }
+  .bilhete__aviao { width: 22px; height: 22px; }
+  .bilhete__campos { grid-template-columns: 1fr; gap: 12px; }
+  .campo { grid-template-columns: 108px 1fr; grid-template-rows: auto auto; column-gap: 12px; row-gap: 2px; }
+  .campo .bilhete__rot { grid-column: 1 / -1; }
+  .campo__valor { font-size: 28px; }
+  .campo__texto { font-size: 13px; line-height: 1.35; }
+  .bilhete__baixo { grid-column: 1; grid-row: 2; }
+  .canhoto {
+    grid-column: 1;
+    grid-row: 2;
+    border-radius: 0 0 22px 22px;
+    border-left: 0;
+    border-top: 2px dashed rgba(28, 37, 65, var(--furo, 0.22));
+    background-position: var(--mapa-x) calc(var(--mapa-y) - var(--corpo-h));
+    padding: 18px 22px;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr auto;
+    transform-origin: 100% 0;
+    -webkit-mask:
+      radial-gradient(circle var(--entalhe) at 0 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--entalhe) at 100% 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--entalhe) at 0 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--entalhe) at 100% 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) right / 51% 100% no-repeat;
+  }
+  .canhoto__dados { grid-column: 1; grid-row: 2; grid-template-columns: repeat(3, auto); gap: 8px 16px; align-content: end; }
+  .canhoto dd { font-size: 15px; }
+  .canhoto__barras { grid-column: 2; grid-row: 1 / span 2; width: 28px; height: auto; flex-direction: column; }
+  .bilhete.is-rasgado .canhoto { border-top-color: transparent; }
+  .bilhete.is-rasgado .bilhete__corpo {
+    -webkit-mask:
+      radial-gradient(circle 3px at 50% 100%, #0000 2.4px, #000 3px) left bottom / 8px 100% repeat-x,
+      radial-gradient(circle var(--entalhe) at 0 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--entalhe) at 100% 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) right / 51% 100% no-repeat;
+    -webkit-mask-composite: source-in, source-over;
+    mask:
+      radial-gradient(circle 3px at 50% 100%, #0000 2.4px, #000 3px) left bottom / 8px 100% repeat-x,
+      radial-gradient(circle var(--entalhe) at 0 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--entalhe) at 100% 100%, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) right / 51% 100% no-repeat;
+    mask-composite: intersect, add;
+  }
+  .bilhete.is-rasgado .canhoto {
+    -webkit-mask:
+      radial-gradient(circle 3px at 50% 0, #0000 2.4px, #000 3px) left top / 8px 100% repeat-x,
+      radial-gradient(circle var(--entalhe) at 0 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--entalhe) at 100% 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) right / 51% 100% no-repeat;
+    -webkit-mask-composite: source-in, source-over;
+    mask:
+      radial-gradient(circle 3px at 50% 0, #0000 2.4px, #000 3px) left top / 8px 100% repeat-x,
+      radial-gradient(circle var(--entalhe) at 0 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--entalhe) at 100% 0, #0000 calc(var(--entalhe) - 0.5px), #000 var(--entalhe)) right / 51% 100% no-repeat;
+    mask-composite: intersect, add;
+  }
+}
