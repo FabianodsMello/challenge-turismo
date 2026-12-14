@@ -27,9 +27,10 @@ export function criarGuia({ lenis }) {
   function toque(data) {
     const { deltaY, event } = data;
     if (event.type !== 'touchend') return true;
-    if (event.cancelable) event.preventDefault();
     const v = Math.abs(lenis.velocity);
+    // um toque parado (num botão, num link) segue livre: cancelar o touchend aqui mataria o clique no celular
     if (!deltaY || v < 0.5) return false;
+    if (event.cancelable) event.preventDefault();
     const d = Math.sign(deltaY) * Math.min(v ** (lenis.options.touchInertiaExponent || 1.7), INERCIA_MAX * innerHeight);
     lenis.scrollTo(lenis.targetScroll + d, { lerp: lenis.options.syncTouchLerp, programmatic: false });
     return false;
