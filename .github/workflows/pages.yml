@@ -1,6 +1,5 @@
 # Publica o site no GitHub Pages a cada push na main.
-# BASE: "/challenge-turismo/" no endereço github.io; troque a variável PAGES_BASE do repositório para "/"
-# quando o domínio próprio (challengeturismo.txm-methods.com) estiver ligado.
+# O site roda na raiz do domínio próprio (challengeturismo.txm-methods.com): o build usa a base "/".
 name: Publicar no GitHub Pages
 
 on:
@@ -28,8 +27,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          BASE: ${{ vars.PAGES_BASE || '/challenge-turismo/' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
